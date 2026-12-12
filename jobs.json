@@ -1,0 +1,576 @@
+[
+ {
+  "cat": "High-Tech, Software & Digital",
+  "title": "Software Development (Full Stack, Frontend, Backend, Mobile)",
+  "salary": "$5,400 – $12,650/mo",
+  "loc": "Remote",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "High-Tech, Software & Digital",
+  "title": "Software Testing & Automation (QA)",
+  "salary": "$3,600 – $7,500/mo",
+  "loc": "Remote",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "High-Tech, Software & Digital",
+  "title": "Data & AI (Data Analyst, Data Scientist, BI)",
+  "salary": "$4,800 – $11,450/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "High-Tech, Software & Digital",
+  "title": "Cybersecurity & Information Security",
+  "salary": "$5,400 – $12,050/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "High-Tech, Software & Digital",
+  "title": "Product & Project Management (Product Manager, Scrum Master)",
+  "salary": "$6,000 – $12,650/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "High-Tech, Software & Digital",
+  "title": "UX/UI Design",
+  "salary": "$4,200 – $8,450/mo",
+  "loc": "Remote",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "High-Tech, Software & Digital",
+  "title": "Technical Support & SysAdmin (IT, Help Desk, DevOps)",
+  "salary": "$3,000 – $10,550/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Marketing, Advertising & Media",
+  "title": "Digital Marketing (PPC, SEO, Social Media)",
+  "salary": "$3,000 – $6,600/mo",
+  "loc": "Remote",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Marketing, Advertising & Media",
+  "title": "Copywriting, Content Writing & Editing",
+  "salary": "$2,400 – $4,500/mo",
+  "loc": "Remote",
+  "type": "Flexible"
+ },
+ {
+  "cat": "Marketing, Advertising & Media",
+  "title": "Graphic Design, Video & Animation",
+  "salary": "$2,550 – $4,800/mo",
+  "loc": "Remote",
+  "type": "Flexible"
+ },
+ {
+  "cat": "Marketing, Advertising & Media",
+  "title": "Public Relations & Communications",
+  "salary": "$2,700 – $5,400/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Marketing, Advertising & Media",
+  "title": "Event Production",
+  "salary": "$2,550 – $4,800/mo",
+  "loc": "On-site",
+  "type": "Flexible"
+ },
+ {
+  "cat": "Sales & Customer Service",
+  "title": "Customer Service & Support Representative",
+  "salary": "$2,100 – $3,000/mo · $11 – $14.5/hr",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Sales & Customer Service",
+  "title": "Inside Sales Representative (Telesales)",
+  "salary": "$2,400 – $4,500/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Sales & Customer Service",
+  "title": "Field Sales Agent",
+  "salary": "$3,300 – $6,600/mo",
+  "loc": "Field",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Sales & Customer Service",
+  "title": "Account Manager",
+  "salary": "$3,300 – $5,400/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Sales & Customer Service",
+  "title": "Customer Retention & Collections",
+  "salary": "$2,550 – $4,200/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Sales & Customer Service",
+  "title": "Call Center Manager",
+  "salary": "$3,600 – $5,400/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Administration, Office & Human Resources",
+  "title": "Secretary, Clerical & Reception",
+  "salary": "$2,250 – $3,150/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Administration, Office & Human Resources",
+  "title": "Office Manager & Executive Assistant",
+  "salary": "$2,850 – $4,500/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Administration, Office & Human Resources",
+  "title": "Recruiter",
+  "salary": "$2,550 – $4,200/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Administration, Office & Human Resources",
+  "title": "Human Resources Manager",
+  "salary": "$3,600 – $6,600/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Administration, Office & Human Resources",
+  "title": "Typing & Data Entry",
+  "salary": "$2,050 – $2,550/mo · $10.5 – $12.5/hr",
+  "loc": "Remote",
+  "type": "Flexible"
+ },
+ {
+  "cat": "Finance, Accounting & Economics",
+  "title": "Bookkeeper (Certified / Senior / Chief)",
+  "salary": "$2,700 – $5,400/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Finance, Accounting & Economics",
+  "title": "Payroll Accountant",
+  "salary": "$3,000 – $4,800/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Finance, Accounting & Economics",
+  "title": "Certified Public Accountant & Auditor (CPA)",
+  "salary": "$3,900 – $7,500/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Finance, Accounting & Economics",
+  "title": "Economist, Financial Analyst & Budgeting",
+  "salary": "$3,600 – $6,600/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Finance, Accounting & Economics",
+  "title": "Collections, Credit & Banking Specialist",
+  "salary": "$2,550 – $4,200/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Retail, Fashion & Commerce",
+  "title": "Store Sales Associate & Brand Ambassador",
+  "salary": "$1,950 – $2,850/mo · $10.5 – $13.5/hr",
+  "loc": "On-site",
+  "type": "Part-Time"
+ },
+ {
+  "cat": "Retail, Fashion & Commerce",
+  "title": "Cashier & Merchandiser / Stock Clerk",
+  "salary": "$1,900 – $2,350/mo · $10.3 – $12/hr",
+  "loc": "On-site",
+  "type": "Part-Time"
+ },
+ {
+  "cat": "Retail, Fashion & Commerce",
+  "title": "Store & Branch Manager",
+  "salary": "$2,850 – $4,800/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Retail, Fashion & Commerce",
+  "title": "Purchasing & Procurement Manager",
+  "salary": "$3,300 – $5,700/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Retail, Fashion & Commerce",
+  "title": "Regional & Retail Chain Manager",
+  "salary": "$4,500 – $7,500/mo",
+  "loc": "Field",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Restaurants, Food, Hospitality & Tourism",
+  "title": "Cook, Chef & Kitchen Staff",
+  "salary": "$2,250 – $5,400/mo · $11.5 – $19.5/hr",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Restaurants, Food, Hospitality & Tourism",
+  "title": "Waiter, Bartender & Barista",
+  "salary": "$2,100 – $3,900/mo · $12 – $22.5/hr",
+  "loc": "On-site",
+  "type": "Part-Time"
+ },
+ {
+  "cat": "Restaurants, Food, Hospitality & Tourism",
+  "title": "Shift Supervisor & Restaurant Manager",
+  "salary": "$2,850 – $4,800/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Restaurants, Food, Hospitality & Tourism",
+  "title": "Delivery Courier (Scooter / Car / E-bike)",
+  "salary": "$2,550 – $4,500/mo · $13.5 – $22.5/hr",
+  "loc": "Field",
+  "type": "Flexible"
+ },
+ {
+  "cat": "Restaurants, Food, Hospitality & Tourism",
+  "title": "Hotel Reception, Housekeeping & Management",
+  "salary": "$2,050 – $4,200/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Restaurants, Food, Hospitality & Tourism",
+  "title": "Travel Agent & Tour Guide",
+  "salary": "$2,250 – $4,200/mo",
+  "loc": "Field",
+  "type": "Flexible"
+ },
+ {
+  "cat": "Logistics, Warehousing, Automotive & Transportation",
+  "title": "Warehouse Worker, Order Picker & Packer",
+  "salary": "$2,250 – $3,150/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Logistics, Warehousing, Automotive & Transportation",
+  "title": "Forklift Operator",
+  "salary": "$2,550 – $3,450/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Logistics, Warehousing, Automotive & Transportation",
+  "title": "Delivery & Distribution Driver (CDL Class A/B/C)",
+  "salary": "$2,850 – $4,800/mo",
+  "loc": "Field",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Logistics, Warehousing, Automotive & Transportation",
+  "title": "Bus, Taxi & Shuttle Driver",
+  "salary": "$3,000 – $4,650/mo · $15 – $18/hr",
+  "loc": "Field",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Logistics, Warehousing, Automotive & Transportation",
+  "title": "Production Planning & Supply Chain Manager",
+  "salary": "$3,600 – $6,000/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Logistics, Warehousing, Automotive & Transportation",
+  "title": "Dispatcher & Fleet Manager",
+  "salary": "$2,850 – $4,350/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Industry, Manufacturing & Technical Trades",
+  "title": "Factory Production, Assembly & Packaging Worker",
+  "salary": "$2,100 – $3,000/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Industry, Manufacturing & Technical Trades",
+  "title": "Machine & CNC Operator",
+  "salary": "$2,700 – $4,500/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Industry, Manufacturing & Technical Trades",
+  "title": "Electrician (Assistant, Certified, Master)",
+  "salary": "$2,850 – $5,400/mo",
+  "loc": "Field",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Industry, Manufacturing & Technical Trades",
+  "title": "Service, HVAC, Elevator & Appliance Technician",
+  "salary": "$3,000 – $5,100/mo",
+  "loc": "Field",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Industry, Manufacturing & Technical Trades",
+  "title": "Metalworker, Welder & Carpenter",
+  "salary": "$2,850 – $4,500/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Industry, Manufacturing & Technical Trades",
+  "title": "Auto Mechanic & Auto Electrician",
+  "salary": "$2,850 – $4,800/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Engineering, Construction & Architecture",
+  "title": "Civil & Structural Engineer",
+  "salary": "$3,900 – $8,450/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Engineering, Construction & Architecture",
+  "title": "Construction Foreman & Site Supervisor",
+  "salary": "$4,800 – $8,450/mo",
+  "loc": "Field",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Engineering, Construction & Architecture",
+  "title": "Mechanical, Industrial, Electrical & Electronics Engineer",
+  "salary": "$4,200 – $7,850/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Engineering, Construction & Architecture",
+  "title": "Architect & Interior Designer",
+  "salary": "$3,000 – $6,000/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Engineering, Construction & Architecture",
+  "title": "Drafter / CAD Technician (AutoCAD / Revit)",
+  "salary": "$2,850 – $4,500/mo",
+  "loc": "Remote",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Engineering, Construction & Architecture",
+  "title": "Occupational Safety Officer (OSHA)",
+  "salary": "$3,600 – $5,700/mo",
+  "loc": "Field",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Education, Instruction & Caregiving",
+  "title": "Kindergarten & Daycare Assistant / Teacher",
+  "salary": "$2,100 – $3,750/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Education, Instruction & Caregiving",
+  "title": "School Teacher, Lecturer & Private Tutor",
+  "salary": "$2,550 – $4,800/mo · $24 – $45/hr",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Education, Instruction & Caregiving",
+  "title": "Youth, After-School & Extracurricular Instructor",
+  "salary": "$1,950 – $2,850/mo · $12 – $21/hr",
+  "loc": "On-site",
+  "type": "Part-Time"
+ },
+ {
+  "cat": "Education, Instruction & Caregiving",
+  "title": "Nursing Caregiver & Welfare Worker",
+  "salary": "$1,950 – $2,550/mo · $10.5 – $13.5/hr",
+  "loc": "Field",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Education, Instruction & Caregiving",
+  "title": "Social Worker & Psychologist",
+  "salary": "$2,850 – $5,400/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Medicine, Healthcare & Pharma",
+  "title": "Registered & Practical Nurse (RN / LPN)",
+  "salary": "$3,300 – $5,700/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Medicine, Healthcare & Pharma",
+  "title": "Physician & Pharmacist",
+  "salary": "$4,200 – $12,050+/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Medicine, Healthcare & Pharma",
+  "title": "Medical Secretary & Clinic Manager",
+  "salary": "$2,350 – $3,750/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Medicine, Healthcare & Pharma",
+  "title": "Dental Assistant & Dental Hygienist",
+  "salary": "$2,250 – $4,800/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Medicine, Healthcare & Pharma",
+  "title": "Physical, Occupational & Speech Therapist",
+  "salary": "$3,000 – $5,100/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Medicine, Healthcare & Pharma",
+  "title": "Lab Technician & Laboratory Worker",
+  "salary": "$2,550 – $4,050/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Security, Cleaning & Maintenance",
+  "title": "Security Guard (Armed / Unarmed)",
+  "salary": "$2,150 – $3,750/mo · $11 – $16.5/hr",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Security, Cleaning & Maintenance",
+  "title": "Control Room Operator & Patrol Officer",
+  "salary": "$2,250 – $3,150/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Security, Cleaning & Maintenance",
+  "title": "Cleaning & Housekeeping Staff",
+  "salary": "$1,950 – $2,550/mo · $11 – $15/hr",
+  "loc": "On-site",
+  "type": "Part-Time"
+ },
+ {
+  "cat": "Security, Cleaning & Maintenance",
+  "title": "Maintenance Technician & Gardener",
+  "salary": "$2,400 – $3,600/mo",
+  "loc": "Field",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Security, Cleaning & Maintenance",
+  "title": "Facility Manager / Superintendent",
+  "salary": "$2,550 – $3,750/mo",
+  "loc": "On-site",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Law & Insurance",
+  "title": "Attorney & Legal Intern",
+  "salary": "$3,600 – $8,450/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Law & Insurance",
+  "title": "Legal Secretary & Paralegal",
+  "salary": "$2,400 – $3,450/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Law & Insurance",
+  "title": "Insurance Agent & Underwriter",
+  "salary": "$2,850 – $6,000/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Law & Insurance",
+  "title": "Pension & Financial Advisor",
+  "salary": "$3,600 – $7,200/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "Law & Insurance",
+  "title": "Claims Adjuster",
+  "salary": "$2,550 – $3,900/mo",
+  "loc": "Hybrid",
+  "type": "Full-Time"
+ },
+ {
+  "cat": "General Jobs, Students & Youth",
+  "title": "Entry-Level & Seasonal Jobs (Gas Stations, Hotels, Agriculture)",
+  "salary": "$1,950 – $2,850/mo",
+  "loc": "On-site",
+  "type": "Flexible"
+ },
+ {
+  "cat": "General Jobs, Students & Youth",
+  "title": "Temporary & Project-Based Work",
+  "salary": "$10.5 – $16.5/hr",
+  "loc": "Field",
+  "type": "Flexible"
+ },
+ {
+  "cat": "General Jobs, Students & Youth",
+  "title": "Youth Employment (Ages 16–18)",
+  "salary": "$8 – $10/hr",
+  "loc": "On-site",
+  "type": "Part-Time"
+ },
+ {
+  "cat": "General Jobs, Students & Youth",
+  "title": "Remote / Hybrid Jobs (All Categories)",
+  "salary": "$2,250 – $10,550/mo",
+  "loc": "Remote",
+  "type": "Flexible"
+ }
+]
