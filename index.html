@@ -134,29 +134,21 @@ footer{padding:48px 0 28px;border-top:1px solid var(--line)}
  </div>
  <p class="fine" id="eeo">Rybertrion is an Equal Opportunity Employer. We do not discriminate on the basis of race, color, religion, sex, national origin, age, disability, or any other protected status.<br>© 2026 Rybertrion. All rights reserved.</p>
 </div></footer>
-
 <script>
-var jobs=[
-["Senior Software Engineer","NimbusWorks","Remote","$145,000 – $175,000",["Full-Time","Remote"]],
-["Product Marketing Manager","Harborline","New York, NY","$110,000 – $135,000",["Full-Time","Hybrid"]],
-["Data Analyst","Prairie Logistics","Kansas City, MO","$78,000 – $96,000",["Full-Time","On-site"]],
-["UX/UI Designer","Brightpath","Remote","$95,000 – $120,000",["Full-Time","Remote"]],
-["DevOps Engineer","Cobalt Systems","Austin, TX","$130,000 – $158,000",["Full-Time","Hybrid"]],
-["HR Business Partner","Summit Group","Chicago, IL","$88,000 – $108,000",["Full-Time","Remote"]]
-];
+var jobs=[];
 var grid=document.getElementById('grid');
 function render(){
  var q=document.getElementById('q').value.toLowerCase().trim(),l=document.getElementById('loc').value.toLowerCase().trim(),h='';
  jobs.forEach(function(j){
-  var txt=(j[0]+' '+j[1]+' '+j[4].join(' ')).toLowerCase(),lo=(j[2]+' '+j[4].join(' ')).toLowerCase();
+  var txt=(j.title+' '+j.cat+' '+j.loc+' '+j.type).toLowerCase(),lo=(j.loc+' '+j.type).toLowerCase();
   if((q&&txt.indexOf(q)<0)||(l&&lo.indexOf(l)<0))return;
-  h+='<div class="job"><h3>'+j[0]+'</h3><div class="co">'+j[1]+'</div><div class="meta"><span>'+j[2]+'</span><span class="sal">'+j[3]+'</span></div><div class="tags">'+j[4].map(function(t,i){return '<span class="tag'+(i==1&&t=='Remote'?' r':'')+'">'+t+'</span>'}).join('')+'</div><a class="btn red" href="#jobs">Apply Now</a></div>';
+  h+='<div class="job"><h3>'+j.title+'</h3><div class="co">'+j.cat+'</div><div class="meta"><span>'+j.loc+'</span><span class="sal">'+j.salary+'</span></div><div class="tags"><span class="tag">'+j.type+'</span><span class="tag'+(j.loc==='Remote'?' r':'')+'">'+j.loc+'</span></div><a class="btn red" href="#cta">Apply Now</a></div>';
  });
  grid.innerHTML=h||'<div class="none">No matching jobs yet. Try a broader search.</div>';
 }
 document.getElementById('go').onclick=function(){render();document.getElementById('jobs').scrollIntoView({behavior:'smooth'})};
 ['q','loc'].forEach(function(id){document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('go').click()})});
-render();
+fetch('./jobs.json').then(function(r){return r.json()}).then(function(data){jobs=data;render()});
 </script>
 <script>
   document.getElementById("sign-in-btn").onclick = function () {
