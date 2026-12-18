@@ -134,9 +134,37 @@ footer{padding:48px 0 28px;border-top:1px solid var(--line)}
  </div>
  <p class="fine" id="eeo">Rybertrion is an Equal Opportunity Employer. We do not discriminate on the basis of race, color, religion, sex, national origin, age, disability, or any other protected status.<br>© 2026 Rybertrion. All rights reserved.</p>
 </div></footer>
-<script>
+<div id="post-modal" style="display:none;position:fixed;inset:0;background:rgba(17,24,39,.65);z-index:9999;align-items:center;justify-content:center;padding:16px">
+ <div style="background:#fff;border-radius:14px;max-width:520px;width:100%;padding:26px;position:relative;max-height:92vh;overflow-y:auto;box-shadow:0 20px 40px rgba(0,0,0,.2)">
+  <button id="close-post" type="button" style="position:absolute;top:14px;right:16px;background:none;border:none;font-size:24px;cursor:pointer;color:#6b7280">&times;</button>
+  <h2 style="margin:0 0 6px;font-size:22px">Post a Job on Rybertrion</h2>
+  <p style="margin:0 0 18px;color:#6b7280;font-size:14px">Enterprise Plan ($99/mo) — Preview &amp; Test Mode</p>
+  <form id="post-form" style="display:flex;flex-direction:column;gap:12px">
+   <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">Job Title *</label><input id="pj-title" required placeholder="e.g. Senior Full Stack Developer" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;box-sizing:border-box"></div>
+   <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">Category *</label><select id="pj-cat" required style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;background:#fff"></select></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">Employment Type *</label><select id="pj-type" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;background:#fff"><option>Full-Time</option><option>Part-Time</option><option>Flexible</option><option>Temporary</option></select></div>
+    <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">Work Location *</label><select id="pj-loc" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;background:#fff"><option>On-site</option><option>Remote</option><option>Hybrid</option><option>Field / US</option></select></div>
+   </div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">Min Salary ($0–$100k) *</label><input id="pj-min" type="number" min="0" max="100000" required placeholder="3500" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;box-sizing:border-box"></div>
+    <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">Max Salary ($0–$100k) *</label><input id="pj-max" type="number" min="0" max="100000" required placeholder="6500" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;box-sizing:border-box"></div>
+   </div>
+   <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">Pay Period *</label><select id="pj-period" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;background:#fff"><option value="/mo">Monthly (/mo)</option><option value="/yr">Yearly (/yr)</option><option value="(One-Time)">Only One Time In Life</option></select></div>
+   <button type="submit" class="btn red" style="border:none;cursor:pointer;padding:12px;font-size:15px;margin-top:6px">Publish Job Listing</button>
+  </form>
+  <div id="json-out-box" style="display:none;margin-top:16px;padding:12px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px">
+   <div style="font-size:13px;font-weight:600;color:#059669;margin-bottom:6px">Job added live! Copy this JSON line to jobs.json to save permanently:</div>
+   <textarea id="json-out" readonly rows="3" style="width:100%;font-family:monospace;font-size:12px;padding:8px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box"></textarea>
+  </div>
+ </div>
+</div>
+ <script>
 var jobs=[];
 var grid=document.getElementById('grid');
+var postModal=document.getElementById('post-modal');
+var pjCat=document.getElementById('pj-cat');
+
 function render(){
  var q=document.getElementById('q').value.toLowerCase().trim(),l=document.getElementById('loc').value.toLowerCase().trim(),h='';
  jobs.forEach(function(j){
@@ -146,9 +174,44 @@ function render(){
  });
  grid.innerHTML=h||'<div class="none">No matching jobs yet. Try a broader search.</div>';
 }
+
 document.getElementById('go').onclick=function(){render();document.getElementById('jobs').scrollIntoView({behavior:'smooth'})};
 ['q','loc'].forEach(function(id){document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('go').click()})});
-fetch('./jobs.json').then(function(r){return r.json()}).then(function(data){jobs=data;render()});
+
+document.querySelectorAll('a.btn.red').forEach(function(btn){
+ if(btn.textContent.indexOf('Post a Job')>-1){
+  btn.onclick=function(e){e.preventDefault();postModal.style.display='flex'};
+ }
+});
+document.getElementById('close-post').onclick=function(){postModal.style.display='none'};
+
+document.getElementById('post-form').onsubmit=function(e){
+ e.preventDefault();
+ var minV=Number(document.getElementById('pj-min').value).toLocaleString('en-US');
+ var maxV=Number(document.getElementById('pj-max').value).toLocaleString('en-US');
+ var per=document.getElementById('pj-period').value;
+ var newJob={
+  cat:pjCat.value,
+  title:document.getElementById('pj-title').value.trim(),
+  salary:'$'+minV+' – $'+maxV+' '+per,
+  loc:document.getElementById('pj-loc').value,
+  type:document.getElementById('pj-type').value
+ };
+ jobs.unshift(newJob);
+ render();
+ document.getElementById('json-out').value=JSON.stringify(newJob)+',';
+ document.getElementById('json-out-box').style.display='block';
+};
+
+fetch('./jobs.json').then(function(r){return r.json()}).then(function(data){
+ jobs=data;
+ var cats=[];
+ jobs.forEach(function(j){if(cats.indexOf(j.cat)<0)cats.push(j.cat)});
+ cats.forEach(function(c){
+  var o=document.createElement('option');o.value=c;o.textContent=c;pjCat.appendChild(o);
+ });
+ render();
+});
 </script>
 <script>
   document.getElementById("sign-in-btn").onclick = function () {
