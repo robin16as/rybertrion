@@ -161,6 +161,7 @@ footer{padding:48px 0 28px;border-top:1px solid var(--line)}
 </div>
 <script>
 var jobs=[];
+var currentUserId=null;
 var grid=document.getElementById('grid');
 var postModal=document.getElementById('post-modal');
 var pjCat=document.getElementById('pj-cat');
@@ -173,9 +174,10 @@ function saveCustomJobs(list){
  localStorage.setItem(CUSTOM_KEY,JSON.stringify(list));
 }
 function deleteCustomJob(id){
- var updated=getCustomJobs().filter(function(j){return j.id!==id});
+ if(!currentUserId)return;
+ var updated=getCustomJobs().filter(function(j){return !(j.id===id && j.ownerId===currentUserId)});
  saveCustomJobs(updated);
- jobs=jobs.filter(function(j){return j.id!==id});
+ jobs=jobs.filter(function(j){return !(j.id===id && j.ownerId===currentUserId)});
  render();
 }
 
@@ -184,7 +186,8 @@ function render(){
  jobs.forEach(function(j){
   var txt=(j.title+' '+j.cat+' '+j.loc+' '+j.type).toLowerCase(),lo=(j.loc+' '+j.type).toLowerCase();
   if((q&&txt.indexOf(q)<0)||(l&&lo.indexOf(l)<0))return;
-  var delBtn=j.custom?'<button type="button" onclick="deleteCustomJob(\''+j.id+'\')" class="btn dark" style="margin-top:6px;width:100%">Delete Job</button>':'';
+  var canDelete=currentUserId && j.ownerId && j.ownerId===currentUserId;
+  var delBtn=canDelete?'<button type="button" onclick="deleteCustomJob(\''+j.id+'\')" class="btn dark" style="margin-top:6px;width:100%">Delete Job</button>':'';
   h+='<div class="job"><h3>'+j.title+'</h3><div class="co">'+j.cat+'</div><div class="meta"><span>'+j.loc+'</span><span class="sal">'+j.salary+'</span></div><div class="tags"><span class="tag">'+j.type+'</span><span class="tag'+(j.loc==='Remote'?' r':'')+'">'+j.loc+'</span></div><a class="btn red" href="#cta">Apply Now</a>'+delBtn+'</div>';
  });
  grid.innerHTML=h||'<div class="none">No matching jobs yet. Try a broader search.</div>';
@@ -193,15 +196,25 @@ function render(){
 document.getElementById('go').onclick=function(){render();document.getElementById('jobs').scrollIntoView({behavior:'smooth'})};
 ['q','loc'].forEach(function(id){document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('go').click()})});
 
+function openLogin(){
+ var clerkHost="factual-muskrat-8297"+".accounts.dev";
+ window.location.href="https://"+clerkHost+"/sign-in?redirect_url="+encodeURIComponent(window.location.href);
+}
+
 document.querySelectorAll('a.btn.red').forEach(function(btn){
  if(btn.textContent.indexOf('Post a Job')>-1){
-  btn.onclick=function(e){e.preventDefault();postModal.style.display='flex'};
+  btn.onclick=function(e){
+   e.preventDefault();
+   if(!currentUserId){openLogin();return;}
+   postModal.style.display='flex';
+  };
  }
 });
 document.getElementById('close-post').onclick=function(){postModal.style.display='none'};
 
 document.getElementById('post-form').onsubmit=function(e){
  e.preventDefault();
+ if(!currentUserId){openLogin();return;}
  var minV=Number(document.getElementById('pj-min').value).toLocaleString('en-US');
  var maxV=Number(document.getElementById('pj-max').value).toLocaleString('en-US');
  var per=document.getElementById('pj-period').value;
@@ -212,7 +225,7 @@ document.getElementById('post-form').onsubmit=function(e){
   loc:document.getElementById('pj-loc').value,
   type:document.getElementById('pj-type').value
  };
- var savedJob=Object.assign({},cleanJob,{id:'job_'+Date.now(),custom:true});
+ var savedJob=Object.assign({},cleanJob,{id:'job_'+Date.now(),ownerId:currentUserId});
  var currentCustom=getCustomJobs();
  currentCustom.unshift(savedJob);
  saveCustomJobs(currentCustom);
@@ -231,12 +244,30 @@ fetch('./jobs.json').then(function(r){return r.json()}).then(function(data){
  });
  render();
 });
-</script>
-<script>
-  document.getElementById("sign-in-btn").onclick = function () {
-    const clerkHost = "factual-muskrat-8297" + ".accounts.dev";
-    window.location.href = "https://" + clerkHost + "/sign-in?redirect_url=" + encodeURIComponent(window.location.href);
-  };
+
+window.addEventListener('load',function(){
+ var signBtn=document.getElementById('sign-in-btn');
+ if(signBtn)signBtn.onclick=openLogin;
+ var clerkHost="factual-muskrat-8297"+".clerk.accounts.dev";
+ var s=document.createElement('script');
+ s.src="https://"+clerkHost+"/npm/@clerk/clerk-js@latest/dist/clerk.browser.js";
+ s.crossOrigin="anonymous";
+ s.setAttribute("data-clerk-publishable-key","pk_test_ZmFjdHVhbC1tdXNrYXQtODI5Ny5jbGVyay5hY2NvdW50cy5kZXYk");
+ s.onload=async function(){
+  if(window.Clerk){
+   await window.Clerk.load();
+   if(window.Clerk.user){
+    currentUserId=window.Clerk.user.id;
+    if(signBtn){
+     signBtn.textContent='Sign Out';
+     signBtn.onclick=async function(){await window.Clerk.signOut();window.location.reload();};
+    }
+    render();
+   }
+  }
+ };
+ document.head.appendChild(s);
+});
 </script>
 </body>
 </html>
