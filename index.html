@@ -159,18 +159,33 @@ footer{padding:48px 0 28px;border-top:1px solid var(--line)}
   </div>
  </div>
 </div>
- <script>
+<script>
 var jobs=[];
 var grid=document.getElementById('grid');
 var postModal=document.getElementById('post-modal');
 var pjCat=document.getElementById('pj-cat');
+var CUSTOM_KEY='rybertrion_custom_jobs';
+
+function getCustomJobs(){
+ try{return JSON.parse(localStorage.getItem(CUSTOM_KEY))||[]}catch(e){return []}
+}
+function saveCustomJobs(list){
+ localStorage.setItem(CUSTOM_KEY,JSON.stringify(list));
+}
+function deleteCustomJob(id){
+ var updated=getCustomJobs().filter(function(j){return j.id!==id});
+ saveCustomJobs(updated);
+ jobs=jobs.filter(function(j){return j.id!==id});
+ render();
+}
 
 function render(){
  var q=document.getElementById('q').value.toLowerCase().trim(),l=document.getElementById('loc').value.toLowerCase().trim(),h='';
  jobs.forEach(function(j){
   var txt=(j.title+' '+j.cat+' '+j.loc+' '+j.type).toLowerCase(),lo=(j.loc+' '+j.type).toLowerCase();
   if((q&&txt.indexOf(q)<0)||(l&&lo.indexOf(l)<0))return;
-  h+='<div class="job"><h3>'+j.title+'</h3><div class="co">'+j.cat+'</div><div class="meta"><span>'+j.loc+'</span><span class="sal">'+j.salary+'</span></div><div class="tags"><span class="tag">'+j.type+'</span><span class="tag'+(j.loc==='Remote'?' r':'')+'">'+j.loc+'</span></div><a class="btn red" href="#cta">Apply Now</a></div>';
+  var delBtn=j.custom?'<button type="button" onclick="deleteCustomJob(\''+j.id+'\')" class="btn dark" style="margin-top:6px;width:100%">Delete Job</button>':'';
+  h+='<div class="job"><h3>'+j.title+'</h3><div class="co">'+j.cat+'</div><div class="meta"><span>'+j.loc+'</span><span class="sal">'+j.salary+'</span></div><div class="tags"><span class="tag">'+j.type+'</span><span class="tag'+(j.loc==='Remote'?' r':'')+'">'+j.loc+'</span></div><a class="btn red" href="#cta">Apply Now</a>'+delBtn+'</div>';
  });
  grid.innerHTML=h||'<div class="none">No matching jobs yet. Try a broader search.</div>';
 }
@@ -190,21 +205,25 @@ document.getElementById('post-form').onsubmit=function(e){
  var minV=Number(document.getElementById('pj-min').value).toLocaleString('en-US');
  var maxV=Number(document.getElementById('pj-max').value).toLocaleString('en-US');
  var per=document.getElementById('pj-period').value;
- var newJob={
+ var cleanJob={
   cat:pjCat.value,
   title:document.getElementById('pj-title').value.trim(),
   salary:'$'+minV+' – $'+maxV+' '+per,
   loc:document.getElementById('pj-loc').value,
   type:document.getElementById('pj-type').value
  };
- jobs.unshift(newJob);
+ var savedJob=Object.assign({},cleanJob,{id:'job_'+Date.now(),custom:true});
+ var currentCustom=getCustomJobs();
+ currentCustom.unshift(savedJob);
+ saveCustomJobs(currentCustom);
+ jobs.unshift(savedJob);
  render();
- document.getElementById('json-out').value=JSON.stringify(newJob)+',';
+ document.getElementById('json-out').value=JSON.stringify(cleanJob)+',';
  document.getElementById('json-out-box').style.display='block';
 };
 
 fetch('./jobs.json').then(function(r){return r.json()}).then(function(data){
- jobs=data;
+ jobs=getCustomJobs().concat(data);
  var cats=[];
  jobs.forEach(function(j){if(cats.indexOf(j.cat)<0)cats.push(j.cat)});
  cats.forEach(function(c){
